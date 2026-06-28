@@ -1,0 +1,9 @@
+# Ignore Google Cloud security credentials
+config/gcp_credentials.json
+*.json
+
+# Ignore Python environment and cache folders
+__pycache__/
+.pytest_cache/
+.env
+vsk/

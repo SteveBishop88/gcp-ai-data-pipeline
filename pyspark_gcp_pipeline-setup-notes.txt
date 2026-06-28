@@ -1,0 +1,57 @@
+pyspark_gcp_pipeline
+
+conda create -n spark_gcp_env python=3.10 -y
+
+conda activate spark_gcp_env
+
+pip install pyspark google-cloud-storage google-cloud-bigquery findspark
+
+use java17 for most recent pyspark library.
+
+add lines in local script to use python local to conda env.
+
+python src/test_spark.py
+
+gcp project and bucket:  mapproject - pyspark-gcp-pipeline-bishop
+
+create messy local data. generate_data.py
+
+
+pip install pandas
+
+at gcp enable big query after uploading data into landing_zone.  Data was uploaded by python script.
+
+
+SELECT * FROM `portfolio_analytics.clean_sponsor_data` 
+LIMIT 10;
+
+Instead of just hardcoding a query, we are going to set up a script that allows you to "talk" to your clean_sponsor_data table.
+1. The Tech Stack Update
+
+We need to add a few tools to your (spark_gcp_env) environment to enable the AI layer:
+Bash
+
+pip install langchain langchain-google-community langchain-community langchain-ollama
+
+    langchain-google-community: Contains the BigQuery document loader (turns SQL rows into LLM-readable text).
+
+    langchain-ollama: Connects your script to the local Llama 3 model running on your RTX.
+
+to activate gcp credentials in a python script:
+
+ 1. Environment Setup (Replicated from your working PySpark configuration)
+project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+# Point Google Cloud libraries to your secure credentials key
+os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.join(project_root, "config", "gcp_credentials.json")
+
+to startup backend make sure gcp conda env active and do this in gitbash at the project root:
+
+uvicorn src.app:app --reload --port 8000
+uvicorn app:app --reload
+
+then to spin up react frontend:
+npx create-next-app@latest ui --ts --tailwind --app --src-dir=false --import-alias="@/*"
+
+npm install lucide-react zustand
+
