@@ -1,4 +1,4 @@
-# Full-Stack PySpark & GCP AI Analytics Pipeline
+# Full-Stack GCP AI Analytics Pipeline
 
 An end-to-end semantic data engineering and analytics pipeline. This architecture processes large-scale plan sponsor metrics using PySpark, warehouses the clean data in Google Cloud BigQuery, and leverages a local LLM via FastAPI to dynamically translate natural language questions into executable GoogleSQL.
 
